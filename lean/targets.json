@@ -24,6 +24,30 @@
           "value": "直接数三元组可得到这一指数的上界。本题问三元组之间的重复表示是否仍能留下同一数量级的不同和。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 3 the exponent is one. The bases can be zero or equal. The inclusive cutoff and the book's strict cutoff give equivalent eventual bounds by shifting the integer argument one step.",
+        "correspondence": {
+          "conclusion": "The count eventually strictly exceeds a positive multiple of x to the real exponent three divided by k.",
+          "correspondence": "The frozen target expresses the same assertion through natural witnesses, set cardinality and an explicit real inequality. Its tail formulation is equivalent to the indexed Vinogradov bound and the fixed upstream Big-O declaration.",
+          "definitions": "The counted objects are integers up to the cutoff with a representation by three nonnegative powers of the same degree.",
+          "hypotheses": "The integer degree is at least three and the assertion is made for all sufficiently large cutoffs at that fixed degree.",
+          "reviewer": "site-review-cpWfAqsqDA3EOEjI4WcedeUwQaU6L4kUC_rQBukfoAA",
+          "scope": "The review covers the strong estimate indexed first in Erdős Problem 325 and the corresponding main upstream declaration.",
+          "source_statement": "Erdős and Graham, Old and New Problems and Results in Combinatorial Number Theory (1980), define the count in Section 5 on page 45 and ask for the strong three-term bound in the final paragraph of page 46."
+        },
+        "dependencies": "The frozen proposition uses Mathlib for Set.ncard and Real.rpow. The fixed upstream Lean file supplies a comparison statement with a placeholder proof. KaTeX version 0.19.1 rendered all frozen and registered formulas in both languages.",
+        "domains": "The degree, bases, represented integer, cutoff and threshold are natural numbers. The positive constant, outer exponent and comparison are real.",
+        "evidence": {
+          "audit_sha256": "aff89db458581c54dca7877992125960ee35add5ed02ff732f8cea25b441954b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ad45306396c444166e6abc1a915f69418c3160656dffadba732ffec7ad945ed"
+        },
+        "nonvacuity": "The eligible degrees include three and every natural threshold admits infinitely many cutoffs. The counted set is finite and the positive lower bound is substantive at every positive cutoff in the tail.",
+        "preparer": "site-publication-01bee8911303406cce4912b2cda3a631ace8710f",
+        "reviewer": "site-review-cpWfAqsqDA3EOEjI4WcedeUwQaU6L4kUC_rQBukfoAA",
+        "source_sha256": "4a30d281fbd3c590856474a01fb6b7ef27ef1cb7c0731a38b78ef11d0a6b4c76",
+        "target_digest": "bcb1c02c88a20475e26c9b089abd10d80ea5b60e4d220a3501ca5323a32f4bbb"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "01bee8911303406cce4912b2cda3a631ace8710f",
         "sha256": "4a30d281fbd3c590856474a01fb6b7ef27ef1cb7c0731a38b78ef11d0a6b4c76"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bcb1c02c88a20475e26c9b089abd10d80ea5b60e4d220a3501ca5323a32f4bbb"
     }
   }
