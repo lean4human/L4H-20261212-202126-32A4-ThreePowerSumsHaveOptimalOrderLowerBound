@@ -32,8 +32,8 @@
         "locator": "Section 5, p. 46, final paragraph, first proposed lower bound. The counting function is defined on p. 45.",
         "path": "README.md",
         "prior_credit": "Erdős and Graham posed both estimates. Erdős and Mahler established the two-summand comparison. Hooley obtained its asymptotic refinement. Wooley proved a smaller exponent for three cubes. Browning and Heath-Brown established a collision bound implying the two estimates for exponents at least 33.",
-        "revision": "89288bd49ddcfb06d583c569c6730bdca00ca909",
-        "sha256": "36295af60309e83a248e26bb0aab4cc8043ec67fa583dcbf75a61622ae863430"
+        "revision": "01bee8911303406cce4912b2cda3a631ace8710f",
+        "sha256": "4a30d281fbd3c590856474a01fb6b7ef27ef1cb7c0731a38b78ef11d0a6b4c76"
       },
       "state": "preparing",
       "target_digest": "bcb1c02c88a20475e26c9b089abd10d80ea5b60e4d220a3501ca5323a32f4bbb"
