@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-202126-32A4-ThreePowerSumsHaveOptimalOrderLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 3$ and each nonnegative integer $x$, let $f_{k,3}(x)$ be the number of distinct integers $n\\le x$ for which $n=a^k+b^k+c^k$ with $a,b,c\\in\\mathbb{Z}_{\\ge 0}$.\n\nFor every fixed $k\\ge 3$, do there exist $C=C(k)>0$ and $x_0=x_0(k)$ such that $$f_{k,3}(x)>C x^{3/k}$$ for every integer $x\\ge x_0$?",
+          "title": "Erdős–Graham’s lower bound at the counting exponent for sums of three powers",
+          "value": "Counting triples gives an upper bound at this exponent. The question asks whether collisions between triples leave the same order of magnitude for the number of distinct sums."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 3$ 和每个非负整数 $x$，记 $f_{k,3}(x)$ 为不超过 $x$ 且可写成 $n=a^k+b^k+c^k$ 的不同整数 $n$ 的个数，其中 $a,b,c\\in\\mathbb{Z}_{\\ge 0}$。\n\n对每个固定整数 $k\\ge 3$，是否存在 $C=C(k)>0$ 和 $x_0=x_0(k)$，使每个整数 $x\\ge x_0$ 都满足 $$f_{k,3}(x)>C x^{3/k}$$？",
+          "title": "埃尔德什与格雷厄姆的三项幂和最优指数下界问题",
+          "value": "直接数三元组可得到这一指数的上界。本题问三元组之间的重复表示是否仍能留下同一数量级的不同和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 5, p. 46, final paragraph, first proposed lower bound. The counting function is defined on p. 45.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham posed both estimates. Erdős and Mahler established the two-summand comparison. Hooley obtained its asymptotic refinement. Wooley proved a smaller exponent for three cubes. Browning and Heath-Brown established a collision bound implying the two estimates for exponents at least 33.",
+        "revision": "89288bd49ddcfb06d583c569c6730bdca00ca909",
+        "sha256": "36295af60309e83a248e26bb0aab4cc8043ec67fa583dcbf75a61622ae863430"
+      },
+      "state": "preparing",
+      "target_digest": "bcb1c02c88a20475e26c9b089abd10d80ea5b60e4d220a3501ca5323a32f4bbb"
+    }
+  }
 }
