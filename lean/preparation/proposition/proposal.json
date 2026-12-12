@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 3$",
+      "id": "power-range",
+      "lean_fragment": "∀ k : ℕ, 3 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which $n=a^k+b^k+c^k$ with $a,b,c\\in\\mathbb{Z}_{\\ge 0}$.",
+      "id": "three-summands",
+      "lean_fragment": "∃ a b c : ℕ, a ^ k + b ^ k + c ^ k = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number of distinct integers $n\\le x$",
+      "id": "distinct-count",
+      "lean_fragment": "Set.ncard {n : ℕ | n ≤ x ∧ ∃ a b c : ℕ, a ^ k + b ^ k + c ^ k = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "do there exist $C=C(k)>0$ and $x_0=x_0(k)$ such that",
+      "id": "constant-and-threshold",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ ∃ N : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $x\\ge x_0$?",
+      "id": "integer-tail",
+      "lean_fragment": "∀ x : ℕ, N ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f_{k,3}(x)>C x^{3/k}$$",
+      "id": "strong-inequality",
+      "lean_fragment": "C * Real.rpow (x : ℝ) (3 / (k : ℝ)) <\n      ((Set.ncard {n : ℕ | n ≤ x ∧ ∃ a b c : ℕ, a ^ k + b ^ k + c ^ k = n}) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01bee8911303406cce4912b2cda3a631ace8710f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement counts distinct sums from three nonnegative bases and makes the dependence of the positive constant and the threshold on the chosen power explicit.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question. Erdős and Kurt Mahler proved the two-summand comparison, and Christopher Hooley obtained an asymptotic formula for it. Trevor Wooley obtained a smaller exponent for three cubes. Tim Browning and Roger Heath-Brown obtained a bound for equal sums that yields the requested exponent for powers of degree at least thirty-three.",
+      "motivation": "Counting possible triples gives an upper bound on the number of distinct sums. Erdős and Graham asked whether repeated representations can lower the order of growth.",
+      "statement": "For each integer $k\\ge 3$ and each nonnegative integer $x$, let $f_{k,3}(x)$ be the number of distinct integers $n\\le x$ for which $n=a^k+b^k+c^k$ with $a,b,c\\in\\mathbb{Z}_{\\ge 0}$.\n\nFor every fixed $k\\ge 3$, do there exist $C=C(k)>0$ and $x_0=x_0(k)$ such that $$f_{k,3}(x)>C x^{3/k}$$ for every integer $x\\ge x_0$?",
+      "title": "Erdős–Graham’s lower bound at the counting exponent for sums of three powers"
+    },
+    "zh": {
+      "contribution": "Lean 命题对三个非负底数的幂和按不同整数计数，并明确正的下界常数和起始阈值如何依赖选定的幂次。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆提出本题。埃尔德什和库尔特·马勒证明了两项情形的下界，克里斯托弗·胡利进一步给出了渐近公式。特雷弗·伍利给出了三项立方和的较小下界指数。蒂姆·布朗宁和罗杰·希思-布朗给出的等和计数上界，可推出幂次至少为三十三时题目所问的下界。",
+      "motivation": "数出可能的三元组，就能给不同和的个数一个上界。埃尔德什和格雷厄姆问，同一个和的多种表示是否会降低不同和个数的增长数量级。",
+      "statement": "对每个整数 $k\\ge 3$ 和每个非负整数 $x$，记 $f_{k,3}(x)$ 为不超过 $x$ 且可写成 $n=a^k+b^k+c^k$ 的不同整数 $n$ 的个数，其中 $a,b,c\\in\\mathbb{Z}_{\\ge 0}$。\n\n对每个固定整数 $k\\ge 3$，是否存在 $C=C(k)>0$ 和 $x_0=x_0(k)$，使每个整数 $x\\ge x_0$ 都满足 $$f_{k,3}(x)>C x^{3/k}$$？",
+      "title": "埃尔德什与格雷厄姆的三项幂和最优指数下界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-202126-32A4-ThreePowerSumsHaveOptimalOrderLowerBound",
+  "review_scope": {
+    "boundary_cases": "At k = 3 the exponent is one. The bases can be zero or equal. The inclusive cutoff and the book's strict cutoff give equivalent eventual bounds by shifting the integer argument one step.",
+    "correspondence": {
+      "conclusion": "The count eventually strictly exceeds a positive multiple of x to the real exponent three divided by k.",
+      "correspondence": "The frozen target expresses the same assertion through natural witnesses, set cardinality and an explicit real inequality. Its tail formulation is equivalent to the indexed Vinogradov bound and the fixed upstream Big-O declaration.",
+      "definitions": "The counted objects are integers up to the cutoff with a representation by three nonnegative powers of the same degree.",
+      "hypotheses": "The integer degree is at least three and the assertion is made for all sufficiently large cutoffs at that fixed degree.",
+      "reviewer": "site-review-cpWfAqsqDA3EOEjI4WcedeUwQaU6L4kUC_rQBukfoAA",
+      "scope": "The review covers the strong estimate indexed first in Erdős Problem 325 and the corresponding main upstream declaration.",
+      "source_statement": "Erdős and Graham, Old and New Problems and Results in Combinatorial Number Theory (1980), define the count in Section 5 on page 45 and ask for the strong three-term bound in the final paragraph of page 46."
+    },
+    "dependencies": "The frozen proposition uses Mathlib for Set.ncard and Real.rpow. The fixed upstream Lean file supplies a comparison statement with a placeholder proof. KaTeX version 0.19.1 rendered all frozen and registered formulas in both languages.",
+    "domains": "The degree, bases, represented integer, cutoff and threshold are natural numbers. The positive constant, outer exponent and comparison are real.",
+    "nonvacuity": "The eligible degrees include three and every natural threshold admits infinitely many cutoffs. The counted set is finite and the positive lower bound is substantive at every positive cutoff in the tail.",
+    "preparer": "site-publication-01bee8911303406cce4912b2cda3a631ace8710f",
+    "reviewer": "site-review-cpWfAqsqDA3EOEjI4WcedeUwQaU6L4kUC_rQBukfoAA",
+    "source_sha256": "4a30d281fbd3c590856474a01fb6b7ef27ef1cb7c0731a38b78ef11d0a6b4c76",
+    "target_digest": "bcb1c02c88a20475e26c9b089abd10d80ea5b60e4d220a3501ca5323a32f4bbb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 5, p. 46, final paragraph, first proposed lower bound. The counting function is defined on p. 45.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham posed both estimates. Erdős and Mahler established the two-summand comparison. Hooley obtained its asymptotic refinement. Wooley proved a smaller exponent for three cubes. Browning and Heath-Brown established a collision bound implying the two estimates for exponents at least 33.",
+    "revision": "01bee8911303406cce4912b2cda3a631ace8710f",
+    "sha256": "4a30d281fbd3c590856474a01fb6b7ef27ef1cb7c0731a38b78ef11d0a6b4c76"
+  },
+  "source_digest": "4a30d281fbd3c590856474a01fb6b7ef27ef1cb7c0731a38b78ef11d0a6b4c76",
+  "sources": {
+    "README.md": {
+      "sha256": "4a30d281fbd3c590856474a01fb6b7ef27ef1cb7c0731a38b78ef11d0a6b4c76"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ k : ℕ, 3 ≤ k →\n  ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ x : ℕ, N ≤ x →\n    C * Real.rpow (x : ℝ) (3 / (k : ℝ)) <\n      ((Set.ncard {n : ℕ | n ≤ x ∧ ∃ a b c : ℕ, a ^ k + b ^ k + c ^ k = n}) : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "bcb1c02c88a20475e26c9b089abd10d80ea5b60e4d220a3501ca5323a32f4bbb"
+  },
+  "target_id": "proposition"
+}
