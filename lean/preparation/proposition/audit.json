@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The equality case k = 3 includes cubes.",
+      "clause": "power-range",
+      "conclusion": "A lower bound is required for each eligible power.",
+      "definitions": "The natural number k is also the exponent of each of the three terms.",
+      "dependencies": "Natural order on k implements the integer range on page 46.",
+      "hypotheses": "The condition 3 ≤ k excludes all smaller natural numbers.",
+      "nonvacuity": "The guard holds at k = 3 and at arbitrarily large powers.",
+      "quantifiers": "The statement ranges over every integer power at least three.",
+      "scope_and_credit": "The last paragraph on page 46 of Erdős and Graham includes k = 3 in the three-term question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triple with bases one, one and zero is allowed and represents two for every eligible k.",
+      "clause": "three-summands",
+      "conclusion": "The predicate holds exactly when a permitted triple has sum n.",
+      "definitions": "The equality gives exactly three summand slots and uses natural exponentiation with the same k in each.",
+      "dependencies": "The existential predicate uses natural addition, natural powers and equality.",
+      "hypotheses": "Each base is nonnegative and the bases may coincide.",
+      "nonvacuity": "The all-zero triple witnesses membership for zero whenever k is at least three.",
+      "quantifiers": "Membership requires at least one triple of natural bases for the given value of n.",
+      "scope_and_credit": "Page 45 defines the summands to be nonnegative and page 46 specializes their number to three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 0 the set is the singleton consisting of zero for each eligible k.",
+      "clause": "distinct-count",
+      "conclusion": "The cardinality equals the counting function in the source definition.",
+      "definitions": "Set.ncard counts the values of n in the set once each.",
+      "dependencies": "Mathlib supplies Set.ncard and the result is cast to the reals for the inequality.",
+      "hypotheses": "The count requires both the inclusive cutoff and existence of a three-term representation.",
+      "nonvacuity": "The set is finite because it is contained in the natural interval from zero to x.",
+      "quantifiers": "For a fixed k and x, the set ranges over n from zero through x.",
+      "scope_and_credit": "The book on page 45 and the Erdős Problems index use an inclusive cutoff. Shifting the integer cutoff by one recovers the strict cutoff in the last paragraph on page 46.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness with threshold zero can be moved to threshold one using the same constant.",
+      "clause": "constant-and-threshold",
+      "conclusion": "One choice of C and N works for the whole tail at each fixed k.",
+      "definitions": "The real C is the lower-bound constant and the natural N represents the threshold.",
+      "dependencies": "Real order expresses positivity and natural order expresses the starting point of the tail.",
+      "hypotheses": "The conjunction requires strict positivity of C.",
+      "nonvacuity": "The formula excludes a zero multiplier and every natural threshold has admissible cutoffs.",
+      "quantifiers": "The positive constant and threshold are chosen after k and before x.",
+      "scope_and_credit": "This is the fixed-power interpretation of the constant on page 46 and of the indexed strong lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The point x = N is included and the finitely many smaller cutoffs are unrestricted.",
+      "clause": "integer-tail",
+      "conclusion": "The inequality must hold throughout that tail.",
+      "definitions": "The variable x is the cutoff and N is the first cutoff that must satisfy the bound.",
+      "dependencies": "Natural atTop has exactly these tails as a filter basis for eventual statements.",
+      "hypotheses": "The hypothesis N ≤ x determines the required tail.",
+      "nonvacuity": "The cutoff N and every larger natural number satisfy the guard.",
+      "quantifiers": "Every natural cutoff at or above N is tested after the two witnesses have been chosen.",
+      "scope_and_credit": "The natural tail expresses the sufficiently large cutoffs of Erdős and Graham and the atTop quantification in Formal Conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 3 the exponent is one and the lower bound is linear.",
+      "clause": "strong-inequality",
+      "conclusion": "The real cardinality is strictly greater than C times x to the exponent 3/k.",
+      "definitions": "Real.rpow raises the real cutoff to the real quotient of three by k.",
+      "dependencies": "Mathlib supplies Real.rpow. An eventual Big-O constant B at least one yields the strict inequality with C equal to 1/(2B) once x is positive.",
+      "hypotheses": "The condition k ≥ 3 ensures a positive denominator.",
+      "nonvacuity": "For x at least one, the real power and the entire lower bound are strictly positive.",
+      "quantifiers": "The strict inequality uses the same positive C for every x in the chosen tail at that k.",
+      "scope_and_credit": "This is the first bound on page 46 and the main Formal Conjectures declaration. The separate epsilon-loss estimate has its own declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ad45306396c444166e6abc1a915f69418c3160656dffadba732ffec7ad945ed",
+  "repository": "lean4human/L4H-20261212-202126-32A4-ThreePowerSumsHaveOptimalOrderLowerBound",
+  "reviewer_operation": "site-review-cpWfAqsqDA3EOEjI4WcedeUwQaU6L4kUC_rQBukfoAA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In Section 5 on page 45 of the 1980 monograph, Erdős and Graham define the count of integers not exceeding the cutoff representable by a specified number of nonnegative powers. Page 46 explicitly includes k = 3 and asks first whether the three-term count exceeds a positive constant times the cutoff to the exponent 3/k. The Erdős Problems index gives this same first bound with the inclusive cutoff. At a positive integer cutoff the strict count equals the inclusive count at the preceding integer. For x at least two the preceding integer is at least half of x. The inclusive count also dominates the strict count at the same cutoff. These comparisons transfer the eventual lower bound in both directions. For real cutoffs at least two, taking the integer part gives the same inclusive count and retains at least half the cutoff. Formal Conjectures at 9bc65daced6ad17f08f3fada894af359ce75c38b uses the same count and expresses the first bound as Big-O at the natural atTop filter. Both sides are nonnegative and the power is positive at positive cutoffs. Halving the reciprocal of a positive Big-O constant gives the frozen strict comparison, and the reciprocal of a frozen positive constant gives an eventual Big-O bound. Wooley's Theorem 1.1 gives exponent 0.91709477 for positive cubes, below the requested cubic exponent of one. For k at least 33, Browning and Heath-Brown bound the ordered equal-sum pairs by a constant times the cube of the box side length, including the permutation pairs. Take the side length to be the integer part of the kth root of x divided by three, with the division inside the root. Every triple in the box then has sum at most x. Cauchy–Schwarz gives a positive multiple of the cube of the side length as a lower bound for the distinct sums. The cited bound therefore gives the strong exponent for that range.",
+  "source_digest": "4a30d281fbd3c590856474a01fb6b7ef27ef1cb7c0731a38b78ef11d0a6b4c76",
+  "target_id": "proposition"
+}
